@@ -23,10 +23,10 @@ public class Main {
             // 남학생인 경우
             if(gender == 1) {
                 for(int j = number; j <= N; j += number) {
-                    switches[j] = 1 - switches[j];
+                    switches[j] ^= 1;
                 }
             } else { // 여학생인 경우
-                switches[number] = 1 - switches[number];
+                switches[number] ^= 1;
                 int left = number - 1;
                 int right = number + 1;
 
@@ -46,7 +46,7 @@ public class Main {
                 sb.append("\n");
             } else {
                 sb.append(" ");
-            }            
+            }
         }
         sb.setLength(sb.length() - 1);
         System.out.print(sb);
